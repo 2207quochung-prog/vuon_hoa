@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Garden For You 💜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="image-modal" class="image-modal">
+  <span id="close-modal">&times;</span>
+  <img id="modal-image" src="" alt="Ảnh phóng to">
+  </div>
+
+  <!-- Night sky background, shared across both screens -->
+  <canvas id="sky"></canvas>
+  <div class="horizon-glow" aria-hidden="true"></div>
+
+  <main>
+
+    <!-- ===================== OPENING SCREEN ===================== -->
+    <section id="opening-screen" class="screen is-active">
+      <div class="opening-content">
+        <p class="opening-greeting">Hi bé <span class="heart">💜</span></p>
+        <p class="opening-message">Anh có một món quà nhỏ dành cho em.</p>
+        <button id="open-gift-btn" class="gift-button" type="button">
+          <span class="gift-button__icon" aria-hidden="true">🌷</span>
+          <span class="gift-button__label">Mở món quà</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== GARDEN SCREEN ===================== -->
+    <section id="garden-screen" class="screen">
+      <p class="garden-title">Khu vườn nhỏ của em</p>
+
+      <div class="garden-bed">
+
+        <!-- Center: one large flower -->
+        <div class="flower-slot flower-slot--center">
+          <div class="flower flower--large" style="--sway-delay: 0s;">
+            <div class="petals petals--large" aria-hidden="true">
+              <span class="petal" style="--n:0"></span>
+              <span class="petal" style="--n:1"></span>
+              <span class="petal" style="--n:2"></span>
+              <span class="petal" style="--n:3"></span>
+              <span class="petal" style="--n:4"></span>
+              <span class="petal" style="--n:5"></span>
+              <span class="petal" style="--n:6"></span>
+              <span class="petal" style="--n:7"></span>
+            </div>
+            <div class="flower-center flower-center--large">
+              <img src="/img/anh1.jpg" alt="Ảnh của em" loading="lazy">
+              <span class="flower-center__fallback" aria-hidden="true">💜</span>
+            </div>
+            <div class="stem stem--large" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Six small flowers around the center -->
+        <div class="flower-slot flower-slot--small" style="--angle: 0deg;">
+          <div class="flower flower--small" style="--sway-delay: .2s;">
+            <div class="petals" aria-hidden="true">
+              <span class="petal" style="--n:0"></span>
+              <span class="petal" style="--n:1"></span>
+              <span class="petal" style="--n:2"></span>
+              <span class="petal" style="--n:3"></span>
+              <span class="petal" style="--n:4"></span>
+              <span class="petal" style="--n:5"></span>
+            </div>
+            <div class="flower-center">
+              <img src="/img/anh2.jpg" alt="Ảnh của em" loading="lazy">
+              <span class="flower-center__fallback" aria-hidden="true">🌸</span>
+            </div>
+            <div class="stem" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="flower-slot flower-slot--small" style="--angle: 60deg;">
+          <div class="flower flower--small" style="--sway-delay: .6s;">
+            <div class="petals" aria-hidden="true">
+              <span class="petal" style="--n:0"></span>
+              <span class="petal" style="--n:1"></span>
+              <span class="petal" style="--n:2"></span>
+              <span class="petal" style="--n:3"></span>
+              <span class="petal" style="--n:4"></span>
+              <span class="petal" style="--n:5"></span>
+            </div>
+            <div class="flower-center">
+              <img src="/img/anh3.jpg" alt="Ảnh của em" loading="lazy">
+              <span class="flower-center__fallback" aria-hidden="true">🌸</span>
+            </div>
+            <div class="stem" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="flower-slot flower-slot--small" style="--angle: 120deg;">
+          <div class="flower flower--small" style="--sway-delay: 1s;">
+            <div class="petals" aria-hidden="true">
+              <span class="petal" style="--n:0"></span>
+              <span class="petal" style="--n:1"></span>
+              <span class="petal" style="--n:2"></span>
+              <span class="petal" style="--n:3"></span>
+              <span class="petal" style="--n:4"></span>
+              <span class="petal" style="--n:5"></span>
+            </div>
+            <div class="flower-center">
+              <img src="/img/anh4.jpg" alt="Ảnh của em" loading="lazy">
+              <span class="flower-center__fallback" aria-hidden="true">🌸</span>
+            </div>
+            <div class="stem" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="flower-slot flower-slot--small" style="--angle: 180deg;">
+          <div class="flower flower--small" style="--sway-delay: .4s;">
+            <div class="petals" aria-hidden="true">
+              <span class="petal" style="--n:0"></span>
+              <span class="petal" style="--n:1"></span>
+              <span class="petal" style="--n:2"></span>
+              <span class="petal" style="--n:3"></span>
+              <span class="petal" style="--n:4"></span>
+              <span class="petal" style="--n:5"></span>
+            </div>
+            <div class="flower-center">
+              <img src="/img/anh5.jpg" alt="Ảnh của em" loading="lazy">
+              <span class="flower-center__fallback" aria-hidden="true">🌸</span>
+            </div>
+            <div class="stem" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="flower-slot flower-slot--small" style="--angle: 240deg;">
+          <div class="flower flower--small" style="--sway-delay: .8s;">
+            <div class="petals" aria-hidden="true">
+              <span class="petal" style="--n:0"></span>
+              <span class="petal" style="--n:1"></span>
+              <span class="petal" style="--n:2"></span>
+              <span class="petal" style="--n:3"></span>
+              <span class="petal" style="--n:4"></span>
+              <span class="petal" style="--n:5"></span>
+            </div>
+            <div class="flower-center">
+              <img src="/img/anh6.jpg" alt="Ảnh của em" loading="lazy">
+              <span class="flower-center__fallback" aria-hidden="true">🌸</span>
+            </div>
+            <div class="stem" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="flower-slot flower-slot--small" style="--angle: 300deg;">
+          <div class="flower flower--small" style="--sway-delay: 1.2s;">
+            <div class="petals" aria-hidden="true">
+              <span class="petal" style="--n:0"></span>
+              <span class="petal" style="--n:1"></span>
+              <span class="petal" style="--n:2"></span>
+              <span class="petal" style="--n:3"></span>
+              <span class="petal" style="--n:4"></span>
+              <span class="petal" style="--n:5"></span>
+            </div>
+            <div class="flower-center">
+              <img src="/img/anh7.jpg" alt="Ảnh của em" loading="lazy">
+              <span class="flower-center__fallback" aria-hidden="true">🌸</span>
+            </div>
+            <div class="stem" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="ground" aria-hidden="true"></div>
+      </div>
+
+      <p class="garden-caption">Mỗi bông hoa là một khoảnh khắc của tụi mình 🌷</p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+/* =====================================================
+   A Little Garden For You — stylesheet
+   Palette: pastel lavender / pink / peach on a night sky
+   ===================================================== */
+
+:root {
+  /* --- color tokens --- */
+  --night-1: #0d0b21;
+  --night-2: #221a49;
+  --night-3: #3c2c66;
+  --horizon: #5a3d78;
+
+  --lavender: #cdb8ec;
+  --pink: #f6bcd6;
+  --peach: #ffd9c2;
+  --mint: #bdebd6;
+  --star-gold: #fff2c9;
+  --cream: #fdf6f2;
+  --ink: #2c2245;
+
+  /* --- type tokens --- */
+  --font-display: 'Mali', cursive;
+  --font-body: 'Quicksand', sans-serif;
+
+  /* --- misc --- */
+  --radius-lg: 28px;
+  --transition-slow: 900ms cubic-bezier(.22, .61, .36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--cream);
+  background: linear-gradient(180deg, var(--night-1) 0%, var(--night-2) 55%, var(--night-3) 85%, var(--horizon) 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.horizon-glow {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40vh;
+  background: radial-gradient(ellipse at bottom, rgba(246, 188, 214, 0.18), transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* =====================================================
+   Screens & transition
+   ===================================================== */
+
+.screen {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6vh 6vw;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition-slow), visibility var(--transition-slow);
+}
+
+.screen.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  position: relative;
+}
+
+/* =====================================================
+   Opening screen
+   ===================================================== */
+
+.opening-content {
+  text-align: center;
+  max-width: 32rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  animation: rise-in 1.1s ease both;
+}
+
+.opening-greeting {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 700;
+  margin: 0;
+  color: var(--cream);
+  text-shadow: 0 0 24px rgba(205, 184, 236, 0.45);
+}
+
+.opening-greeting .heart {
+  display: inline-block;
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+.opening-message {
+  font-size: clamp(1.05rem, 2.6vw, 1.3rem);
+  font-weight: 500;
+  color: var(--lavender);
+  margin: 0 0 .5rem;
+}
+
+.gift-button {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--pink), var(--peach));
+  border: none;
+  border-radius: 999px;
+  padding: .95rem 2.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(246, 188, 214, 0.35);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.gift-button:hover,
+.gift-button:focus-visible {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 34px rgba(246, 188, 214, 0.5);
+}
+
+.gift-button:active {
+  transform: translateY(0) scale(.98);
+}
+
+.gift-button:focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 3px;
+}
+
+.gift-button__icon {
+  font-size: 1.25rem;
+  animation: wiggle 2.4s ease-in-out infinite;
+}
+
+/* =====================================================
+   Garden screen
+   ===================================================== */
+
+.garden-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4.4vw, 2.4rem);
+  font-weight: 700;
+  color: var(--cream);
+  margin: 0 0 2.2rem;
+  text-align: center;
+  text-shadow: 0 0 20px rgba(205, 184, 236, 0.4);
+}
+
+.garden-caption {
+  font-size: clamp(.95rem, 2vw, 1.05rem);
+  color: var(--lavender);
+  margin-top: 2.4rem;
+  text-align: center;
+}
+
+.garden-bed {
+  position: relative;
+  width: min(90vw, 620px);
+  aspect-ratio: 1 / 1;
+  --radius: clamp(120px, 26vw, 220px);
+}
+
+.ground {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 78%;
+  height: 14%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(189, 235, 214, 0.16), transparent 75%);
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+/* --- positioning slots: center + ring of six --- */
+
+.flower-slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.flower-slot--center {
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+.flower-slot--small {
+  transform: rotate(var(--angle)) translate(var(--radius)) rotate(calc(-1 * var(--angle))) translate(-50%, -50%);
+  z-index: 2;
+}
+
+/* --- the flower itself sways independently of its slot's position --- */
+
+.flower {
+  position: relative;
+  transform-origin: bottom center;
+  animation: sway 5.5s ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+}
+
+.flower--large {
+  width: clamp(120px, 20vw, 168px);
+  height: clamp(120px, 20vw, 168px);
+}
+
+.flower--small {
+  width: clamp(66px, 11vw, 92px);
+  height: clamp(66px, 11vw, 92px);
+}
+
+/* --- petals, arranged radially with a css custom property --n --- */
+
+.petals {
+  position: absolute;
+  inset: 0;
+  --petal-count: 6;
+}
+
+.petals--large {
+  --petal-count: 8;
+}
+
+.petal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46%;
+  height: 62%;
+  background: linear-gradient(180deg, var(--pink), var(--lavender));
+  border-radius: 60% 60% 50% 50% / 70% 70% 40% 40%;
+  transform-origin: bottom center;
+  transform: translate(-50%, -100%) rotate(calc(360deg / var(--petal-count) * var(--n)));
+  opacity: 0.92;
+}
+
+.flower--large .petal {
+  background: linear-gradient(180deg, var(--peach), var(--pink) 55%, var(--lavender));
+}
+
+/* --- photo center, styled like a little locket --- */
+
+.flower-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44%;
+  height: 44%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--mint), var(--lavender));
+  border: 3px solid var(--cream);
+  box-shadow: 0 4px 14px rgba(13, 11, 33, 0.35);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flower-center--large {
+  border-width: 4px;
+}
+
+.flower-center img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.flower-center__fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.flower--large .flower-center__fallback {
+  font-size: 1.9rem;
+}
+
+/* JS adds .no-photo to .flower-center when images/emX.jpg fails to load */
+.flower-center.no-photo img {
+  display: none;
+}
+
+.flower-center.no-photo .flower-center__fallback {
+  display: flex;
+}
+
+/* --- stem --- */
+
+.stem {
+  position: absolute;
+  bottom: -34%;
+  left: 50%;
+  width: 3px;
+  height: 34%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--mint), transparent);
+  border-radius: 3px;
+  z-index: 1;
+}
+
+.stem--large {
+  width: 4px;
+}
+
+/* =====================================================
+   Keyframes
+   ===================================================== */
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-12deg); }
+  75%      { transform: rotate(12deg); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15%      { transform: scale(1.18); }
+  30%      { transform: scale(1); }
+  45%      { transform: scale(1.12); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================
+   Responsive tweaks
+   ===================================================== */
+
+@media (max-width: 480px) {
+  .garden-bed {
+    --radius: clamp(96px, 30vw, 140px);
+  }
+}
+
+/* =====================================================
+   Reduced motion
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .flower,
+  .gift-button__icon,
+  .opening-greeting .heart,
+  .opening-content {
+    animation: none !important;
+  }
+
+  .screen {
+    transition: opacity 300ms linear, visibility 300ms linear;
+  }
+}
+
+.image-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+  z-index: 9999;
+}
+
+.image-modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+#modal-image {
+  max-width: 85%;
+  max-height: 85%;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(255,255,255,0.3);
+  transform: scale(0.8);
+  transition: 0.3s;
+}
+
+.image-modal.show #modal-image {
+  transform: scale(1);
+}
+
+#close-modal {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  font-size: 45px;
+  color: white;
+  cursor: pointer;
+}
+
+.flower-center img {
+  cursor: pointer;
+}
+
